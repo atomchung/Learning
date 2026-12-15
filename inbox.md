@@ -1797,3 +1797,8 @@ SanDisk FQ4 管理層定調「結構性稀缺」、FY27 供給 >50% 已鎖長約
 **產出**：[`topics/aeo/`](topics/aeo/_start.md)（起點卡、[Brevo 案例](topics/aeo/case_studies/brevo-free-smtp-2026-11.md)、可重跑的[量測腳本](topics/aeo/measure/README.md)）。Coach 官網的技術基本盤（robots、sitemap、llms.txt、FAQPage）另開 session 做。
 
 **狀態**：進 main。
+
+
+## 2026-12-15 · 社群發文驗收
+
+為什麼預覽能播，送出後仍可能要申覆？媒體呈現與審核是兩個獨立環節。整理為[發文前後檢查](notes/forum-publishing-checks.md)。

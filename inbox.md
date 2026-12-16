@@ -1802,3 +1802,7 @@ SanDisk FQ4 管理層定調「結構性稀缺」、FY27 供給 >50% 已鎖長約
 ## 2026-12-15 · 社群發文驗收
 
 為什麼預覽能播，送出後仍可能要申覆？媒體呈現與審核是兩個獨立環節。整理為[發文前後檢查](notes/forum-publishing-checks.md)。
+
+## 2026-12-16 · 同款產品多久可以再發？
+
+[跨產品 Reddit GTM](topics/ai-project-research/gtm/playbooks/reddit-gtm.md)把平台禁令、各版冷卻和內部節奏分開。換媒體不等於新增價值。以兩版月榜六例對照，按公開、試用、續用分段觀察。

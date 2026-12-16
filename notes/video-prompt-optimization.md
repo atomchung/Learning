@@ -361,3 +361,59 @@ Japanese youth baseball aesthetic, dreamy color grading.
 ---
 
 *最後更新：2026-04-13*
+
+---
+
+## 十一、Ian Silber 的 Astra 動態工作室（2026-12-16 記）
+
+來源：Threads @cheer_cheung_ 2026-12-15，434 讚
+https://www.threads.com/@cheer_cheung_/post/Dg_ssYjAHiu
+
+原文是 OpenAI 設計主管 Ian Silber 在 X 分享的 Codex Harness 筆記。
+模型是 GPT-6.3 Astra，2026-12-11 推出，API 價格 $8 in / $40 out / $0.40 cached，每百萬 tokens。
+官方介紹：https://openai.com/index/introducing-gpt-6-3-astra/
+
+### 先說清楚：這不是 Sora 提示詞
+
+這是一套在 Codex 裡跑「動態設計工作室」的方法。
+動態不是直接生影片，而是用程式碼做動畫（Remotion / HyperFrames / After Effects / Lottie）。
+模型自己寫分鏡、渲染、看自己的畫面、再修。
+
+### 核心流程
+
+1. 先寫分鏡（STORYBOARD.md）：鏡頭、時長、fps、節奏、轉場、音訊、什麼不動畫
+2. 風格先選：3 個方向 × 3 張關鍵靜幀，人挑一個，挑完才動畫
+3. 一個鏡頭一個 thread：各自的工作區、各自的 composition，共用 tokens 而已
+4. 自己看自己的畫面：每個鏡頭在 0%、50%、100% 截圖對分鏡
+5. 成品每 0.5 秒截一張，對照分鏡逐項檢查，標時間碼、預期、實際、嚴重度 1–3
+6. 只修嚴重度 1–2，最多 3 輪 review，之後停手回報
+
+### 鎖死的規則
+
+- 動態活在程式碼裡：同一個 composition 每次渲染出同一幀，才能被檢查
+- Tokens 先鎖死：配色、字體、緩動、時長全部寫進一個 tokens.ts，絕對不憑空發明顏色
+- 沒看過的畫面不准出貨：渲染靜幀，看完再修
+- 品味留給人：模型出 3 個方向，設計師挑一個
+- Reasoning effort 是主要旋鈕：小改用 LOW，多鏡頭用 HIGH，最後檢查用 XHIGH
+- 參考影片不直接餵檔案，改餵 6–12 張抽幀
+
+### 失敗處理
+
+- 同一幀一直失敗：拉高 effort，或把失敗紀錄濃縮成提示
+- 兩個緩動來回跳：停手，寫下試過什麼，問人
+- 跑偏：重讀 tokens.ts，絕不發明顏色、字體、logo
+- 額度到頂：寫 HANDOFF.md 交接（已做、做到一半、接下來 3 個指令）
+
+### 套到 PacePal 大眼怪
+
+- 我們的 tokens.ts 就是角色鎖定：珊瑚紅、細黑斜線、一顆眼、黑瞳、一條粗黑弧眉、光滑不帶毛、矮圓短腿
+- 以後每支影片先出 3 張風格定幀，挑一張再動，不要直接抽 10 秒影片
+- 檢查點改成 0 秒、2 秒、5 秒三張截圖，對照真圖
+- 一次只改一個變數：鏡頭、動作、背景，三選一
+
+### 值得學一半
+
+值得學的是紀律：先分鏡、先定幀、先鎖色、自己看畫面、最多修 3 輪。
+不值得照搬的是整套 Codex 加 Remotion 加 HyperFrames，那是做長片、給團隊用的，搭起來很重，一支 5 秒 hook 用不到。
+
+*最後更新：2026-12-16*

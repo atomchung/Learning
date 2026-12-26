@@ -9,6 +9,8 @@
 
 ## 我之後怎麼用（日常節奏）
 
+[提問練習室](./notes/poteto-lessons.md) · 從 Lauren Tan 的 Prompt 學習辨別概念，五章十課。
+
 [土豆姐 Prompt 五章練習](./notes/poteto-prompt-practice.md) · 從模糊感覺練到能提出可驗證的問題。
 
 **寫——全部透過 Claude Code（手機/桌面），你不用碰 git：**

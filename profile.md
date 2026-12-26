@@ -20,6 +20,8 @@ last-session: 2026-11-28 問「Brevo 為什麼總被 AI 推薦、AEO 是不是�
 
 ## 你持續關注的話題
 
+- [提問練習室](./notes/poteto-lessons.md) · 用 Wondering 的短課與換題複習學概念，先示範再練習，保留追問後回到主線的路徑。
+
 - [如何補足領域知識，提出有意義的問題](./notes/poteto-prompt-practice.md) · 從兩個容易混淆的概念出發，用反例練習它們會改變哪個決定。
 
 每條＝主題 + 核心 durable 判斷 + 最新指標（一條）。更早的脈絡在 inbox/notes。

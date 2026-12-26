@@ -1,7 +1,7 @@
 ---
 type: interest-profile
 maintained-by: claude
-updated: 2026-12-16
+updated: 2026-12-26
 prior-session-0: 2026-09-30 挖 Matt 點名的 skill makers（poteto／dexhorthy／emilkowalski），抽出可遷移 checklist；暫不存共用 skill，先沉 `notes/skill-makers-matt-pocock-2026-09-30.md`，之後整體改 skill 再用。
 prior-session-1: 2026-09-19～20 問「AI Engineer 這個 YouTube 頻道背後是誰、主要在幹嘛」。**原題第一輪答完**：swyx（Shawn Wang）＋ Ben Dunphy 的 Software 3.0 Inc，主業辦收費會議、talk 免費放 YouTube 當漏斗；swyx 2023-06 的〈The Rise of the AI Engineer〉替這職業命名，**同一篇文末就宣布第一屆 Summit＝造詞和辦會是同一個動作**。**整場被副題佔滿：要讓 Gemini 讀那些影片該走哪條路，我被推翻三次。**①第一輪憑 2026-07 記憶答「GUI 跟 CLI 同一套架構」——方向對但只是推論，被要求實測 ②實測拿到硬證據：`agy --help` 無任何媒體旗標；**二進位比對** agy(181MB) 與 GUI 的 `language_server`(143MB) 含同一組工具名、同一組媒體 MIME（那 195 個 `VIDEO` 展開是 Google OAuth scope 與 OpenGL 符號、不是影片路徑）；**碼字探測 `PLATYPUS-91` 證明 headless 能用 `view_file` 讀本機圖片**（推翻我自己「headless 純文字進」的說法）③被要求查社群而非只信自測，找到 issue #762 真人拖 mp4 進 GUI 得 "not allowed" 游標（且 **images 與 PDFs 可以**＝查到的唯一實質 GUI/API 差異）**④使用者打了最準的一拳：拖 mp4 是「本機檔案附加」、貼 YouTube 網址是「URL 當參照」，兩條不同路徑，我拿前者當後者的證據是錯的**（已記 defects，與 08-10／08-18 同族第三次「沒確認證據的適用範圍」）。補測才算數：只給網址且禁止搜尋 → agy 去抓 `command` 工具 → headless 自動拒絕 → `jetski:` 無聲失敗 exit 0＝**它伸手拿工具就證明網址是純文字抵達**。**核心判斷＝同一個 Gemini，四個殼，能力差三級**：AI Studio／API 走 file data part 真抽格(1 FPS)加音訊；Gemini app 主要讀字幕；Antigravity CLI／GUI 完全關閉；Gemini Spark 是 "an agentic harness from Google Antigravity"(TechCrunch 原句) 繼承關閉狀態（**此條為架構推論、無 Spark 專屬實測，證據最弱**）。**使用者明令禁用 Gemini API 直呼**，只准 agy CLI 或 Antigravity GUI。產出 `notes/aie-scan-2026-09-subtraction.md`（10 支 talk 深掃）＋ memory `agy-no-native-video-understanding.md` 改寫。
 prior-session-2: 2026-09-18（同日第二場）先要求把雲端做的 `/learn` 同步到本地，結論是**不用同步**（本地 main 與 origin 同 commit，skill 三個 commit 09-16 就在裡面）；真正的缺口是**分層可用性**——它是 repo-local skill 只在 Learning 生效，**判定不全域化**因為收束段寫死了「照 CLAUDE.md 睡前步驟寫回 inbox+profile」，搬去別的 repo 會空指。接著一句懷疑打開主題：「這設計跟什麼蘇格拉底啊學習啊有任何關係嗎」。**答案分兩段，第二段是我第一輪講錯的**：①**跟蘇格拉底法確實沒關係、方向相反**——elenchus（反詰法）是不給答案、用提問逼學生撞矛盾，而 skill 三條紅線第一條就是「不要在教之前先問澄清問題」、另明寫「不要出考題」，糾錯機制是使用者打斷不是使用者推導；血統是決策分析不是教育學。②**但我說「跟學習科學相斥」只對一半**——我拿**記憶效果**當學習科學的唯一標準，漏掉**教學效率**整條線，而那條線直接支持這個設計、也直接反對蘇格拉底法（Kirschner/Sweller/Clark 2006 論旨＝最小指導教學不管用、點名批評 discovery learning，有 Hmelo-Silver 2007 反駁故屬未定論；另有 Sweller 1988 認知負荷、Sweller & Cooper 1985 範例效應、Kalyuga 2003 專業反轉效應替檔位機制背書；Knowles 的 andragogy 對上 decision-driven）。**核心判斷＝教學效率與記憶效果是兩條不同的學術路線，優化前者不等於違反後者**，因為 Bjork 的合意困難自帶前提：**困難只在學習者有足夠先備知識與資源克服它時才 desirable** → 好流暢 vs 好學習是**順序問題**不是二選一。**使用者拍板**（已寫進 SKILL.md 當取捨理由）：「要好學習，但也要好流暢，不要讓學每個東西的成本變得很高。」**踩的坑（retrieval-miss 第 5 次）**：`notes/ai-education-research.md` 早就有 Bloom 1984 的 2 Sigma 問題，09-16 建 skill 時沒撈——**代價不是答錯，是「有意放棄」和「沒想過」在檔案上分不出來**；已在 SKILL.md 補「有意不做的」一節堵住（明寫放棄 retrieval practice／spacing、代價是流暢度錯覺、緩解只在收束段、不准改成出考題）。決定**不接 Bloom**：只替存在背書、不改變任何規則。**全場文獻憑記憶轉述、未開任何原文＝二手層**。產出 `notes/learning-science-fluency-tradeoff.md`。
@@ -19,6 +19,8 @@ last-session: 2026-11-28 問「Brevo 為什麼總被 AI 推薦、AEO 是不是�
 > **這份是索引不是內文**：要細節 `grep` inbox.md / notes/（關鍵字、日期）。
 
 ## 你持續關注的話題
+
+- [如何補足領域知識，提出有意義的問題](./notes/poteto-prompt-practice.md) · 從兩個容易混淆的概念出發，用反例練習它們會改變哪個決定。
 
 每條＝主題 + 核心 durable 判斷 + 最新指標（一條）。更早的脈絡在 inbox/notes。
 

@@ -1,5 +1,7 @@
 # 提問練習室｜從模糊感覺到能驗證的問題
 
+[下載離線互動版](https://github.com/atomchung/Learning/raw/refs/heads/main/notes/poteto-lessons.html) · 下載後用瀏覽器打開，固定使用同一檔案及瀏覽器可保留本機進度。手機直接讀文字版即可。
+
 每次一課，約三分鐘。先讀例子，選完再翻到頁尾看解析。隔天、三天後、一週後，用複習題換個場景重講。答不出來就隔天再試。數字均為教學假設。
 
 改編自 [Wondering 教學方法](https://wondering.app/blog/wondering-user-guide) 與[我們的 Wondering 研究](./decision-learning-from-wondering.md)。[Lauren Tan 七個技巧及各篇來源](./poteto-prompt-practice.md)。課程案例與複習節奏由我們設計。
